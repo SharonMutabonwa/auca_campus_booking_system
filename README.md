@@ -71,3 +71,40 @@ The frontend is a Vue.js 3 application built with Vite and Pinia.
 
 ### My Bookings
 ![My Bookings](./screenshots/my-bookings.png)
+
+---
+
+## Database Schema (Relational Diagram)
+
+Even though MongoDB is a NoSQL document database, the application has implicit relationships between its collections. Below is the Entity-Relationship diagram representing how the data models are connected.
+
+```mermaid
+erDiagram
+    USER ||--o{ REGISTRATION : makes
+    EVENT ||--o{ REGISTRATION : receives
+    
+    USER {
+        string id PK
+        string name
+        string studentId
+        string email
+        string password
+    }
+    
+    EVENT {
+        string id PK
+        string title
+        string description
+        datetime date
+        string location
+        int capacity
+    }
+    
+    REGISTRATION {
+        string id PK
+        string eventId FK "Refers to Event.id"
+        string studentName
+        string studentId FK "Refers to User.studentId"
+        datetime registrationDate
+    }
+```
